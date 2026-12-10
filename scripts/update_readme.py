@@ -1,4 +1,4 @@
-import os, re, requests
+import os, re, sys, requests
 
 USER = "yar3dalemayehu"
 TAG = "portfolio"
@@ -32,7 +32,8 @@ repos = requests.get(
 
 featured = [r for r in repos if TAG in r.get("topics", []) and not r["fork"]]
 if not featured:
-    raise SystemExit("No repos tagged; leaving README untouched.")
+    print("No repos tagged with 'portfolio'; leaving README untouched.")
+    sys.exit(0)
 
 def esc(s):
     return (s or "").replace("|", "\\|").replace("\n", " ")
