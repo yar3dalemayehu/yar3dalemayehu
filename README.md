@@ -12,13 +12,15 @@
 
 ## What I've built
 
+<!-- PROJECTS:START -->
 | Project | What it does | Stack | Status |
 | --- | --- | --- | --- |
-| **[Runout](https://taste-matchup.vercel.app)** | Matches people by music taste from their Spotify data. Score is 60% artist overlap (Jaccard) plus 40% genre similarity (cosine). | Next.js, TypeScript, NextAuth, Supabase | Live | 
+| **[Runout](https://taste-matchup.vercel.app)** | Matches people by music taste from their Spotify data. Score is 60% artist overlap (Jaccard) plus 40% genre similarity (cosine). | Next.js, TypeScript, NextAuth, Supabase | Live |
 | **[AAU UAT Simulator](https://free-aau-uat-simulator.vercel.app)** | Free timed mock of the Addis Ababa University admission test: Verbal (55 questions) and Quantitative (45), with flagging and a score report. | Web app on Vercel | Live |
 | **[GPA Calculator](https://jj-gpa-calculator.vercel.app/)** | GPA calculator for students. Next up: a department course database with dropdown course selection. | Vue 3, TypeScript, Vite | Live |
 | **[Amharic Charades](https://amharic-charades.vercel.app/)** | A charades word generator like randomwordgenerator.com's, powered by Amharic words. | Web app on Vercel | Live |
-| **[Cutline](https://cutline-bg.vercel.app/)** | An image background remover with no size limits that runs entirely on your device. | Web app on vercel | Live |
+| **[Cutline](https://cutline-bg.vercel.app/)** | An image background remover with no size limits that runs entirely on your device. | Web app on Vercel | Live |
+<!-- PROJECTS:END -->
 
 ## Toolbox
 
@@ -35,7 +37,6 @@
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 ![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black)
 
-
 ## Freelance
 
 I'm on Upwork for software development, Python, data entry, content writing and AI-tool workflows.
@@ -46,5 +47,3 @@ I'm on Upwork for software development, Python, data entry, content writing and 
 <p>
     <img height="160" alt="Most used languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=yar3dalemayehu&layout=compact&hide_border=true&bg_color=00000000&title_color=2f80ed&text_color=8b949e" />
 </p>
-
-
