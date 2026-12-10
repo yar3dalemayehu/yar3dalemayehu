@@ -1,23 +1,52 @@
 import os, re, requests
 
 USER = "yar3dalemayehu"
-headers = {"Authorization": f"Bearer {os.environ['GH_TOKEN']}"}
+TAG = "portfolio"
+headers = {
+    "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+    "Accept": "application/vnd.github+json",
+}
+
+# Repo name -> display name. Adjust to your real repo names;
+# anything missing falls back to a prettified repo name.
+NAMES = {
+    "taste-matchup": "Runout",
+    "free-aau-uat-simulator": "AAU UAT Simulator",
+    "jj-gpa-calculator": "GPA Calculator",
+    "amharic-charades": "Amharic Charades",
+    "cutline-bg": "Cutline",
+}
+
+# Repo topic -> pretty stack label
+STACK = {
+    "nextjs": "Next.js", "typescript": "TypeScript", "nextauth": "NextAuth",
+    "supabase": "Supabase", "vue": "Vue 3", "vite": "Vite", "react": "React",
+    "python": "Python", "fastapi": "FastAPI", "nodejs": "Node.js",
+    "sqlite": "SQLite", "javascript": "JavaScript",
+}
 
 repos = requests.get(
-    f"https://api.github.com/users/{USER}/repos?per_page=100&sort=pushed",
-    headers=headers,
+    f"https://api.github.com/users/{USER}/repos?per_page=100&sort=created",
+    headers=headers, timeout=30,
 ).json()
 
-# Only repos you've tagged with the "portfolio" topic
-featured = [r for r in repos if "portfolio" in r.get("topics", []) and not r["fork"]]
+featured = [r for r in repos if TAG in r.get("topics", []) and not r["fork"]]
+if not featured:
+    raise SystemExit("No repos tagged; leaving README untouched.")
 
-lines = []
+def esc(s):
+    return (s or "").replace("|", "\\|").replace("\n", " ")
+
+rows = ["| Project | What it does | Stack | Status |", "| --- | --- | --- | --- |"]
 for r in featured:
-    live = f" · [Live]({r['homepage']})" if r["homepage"] else ""
-    desc = r["description"] or ""
-    lines.append(f"- **[{r['name']}]({r['html_url']})**{live}: {desc}")
+    name = NAMES.get(r["name"], r["name"].replace("-", " ").title())
+    link = r["homepage"] or r["html_url"]
+    topics = [t for t in r["topics"] if t != TAG]
+    stack = ", ".join(STACK.get(t, t.title()) for t in topics) or "Web app"
+    status = "Live" if r["homepage"] else "In progress"
+    rows.append(f"| **[{name}]({link})** | {esc(r['description'])} | {stack} | {status} |")
 
-block = "<!-- PROJECTS:START -->\n" + "\n".join(lines) + "\n<!-- PROJECTS:END -->"
+block = "<!-- PROJECTS:START -->\n" + "\n".join(rows) + "\n<!-- PROJECTS:END -->"
 text = open("README.md", encoding="utf-8").read()
-text = re.sub(r"<!-- PROJECTS:START -->.*?<!-- PROJECTS:END -->", block, text, flags=re.S)
+text = re.sub(r"<!-- PROJECTS:START -->.*?<!-- PROJECTS:END -->", lambda m: block, text, flags=re.S)
 open("README.md", "w", encoding="utf-8").write(text)
