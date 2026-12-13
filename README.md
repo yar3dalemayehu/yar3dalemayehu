@@ -15,7 +15,7 @@
 <!-- PROJECTS:START -->
 | Project | What it does | Stack | Status |
 | --- | --- | --- | --- |
-| **[Gather](https://ngs-cultureday.vercel.app)** | Event platform inspired by Luma. Create and edit events, sell multi-ticket registrations, manage guests, and check people in at the door. Runs entirely on free tiers. | JavaScript, Supabase, Vercel | Live |
+| **[Gather](https://ngs-cultureday.vercel.app)** | Event platform inspired by Luma. Create and edit events, sell multi-ticket registrations, manage guests, and check people in at the door. Runs entirely on free tiers. | HTML, Supabase, Vercel | Live |
 | **[Cutline](http://cutline-bg.vercel.app/)** | Image background remover with no size limits. It runs entirely on your device, so your photos never get uploaded anywhere. | JavaScript, Vercel | Live |
 | **[GPA Calculator](https://jj-gpa-calculator.vercel.app/)** | GPA calculator for students. | TypeScript, Vercel, Vite, Vue 3 | Live |
 | **[Amharic Charades](https://amharic-charades.vercel.app)** | Charades word generator powered by Amharic words, modeled on randomwordgenerator.com's charades page. | JavaScript, Vercel | Live |
