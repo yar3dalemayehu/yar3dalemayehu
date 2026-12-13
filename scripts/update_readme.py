@@ -14,6 +14,10 @@ STACK = {
     "python": "Python", "fastapi": "FastAPI", "nodejs": "Node.js",
     "sqlite": "SQLite", "javascript": "JavaScript", "tailwindcss": "Tailwind CSS",
 }
+NAMES = {
+    "taste-matchup": "Runout",
+}
+ACRONYMS = {"gpa": "GPA", "uat": "UAT", "aau": "AAU"}
 
 # Topics that are labels for this script, not part of the stack
 RESERVED = {"portfolio", "hide"}
@@ -45,7 +49,10 @@ def esc(s):
     return (s or "").replace("|", "\\|").replace("\n", " ")
 
 def pretty(name):
-    return name.replace("-", " ").replace("_", " ").title()
+    if name in NAMES:
+        return NAMES[name]
+    words = name.replace("_", "-").split("-")
+    return " ".join(ACRONYMS.get(w.lower(), w.title()) for w in words)
 
 rows = ["| Project | What it does | Stack | Status |", "| --- | --- | --- | --- |"]
 for r in featured:
