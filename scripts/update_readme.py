@@ -13,6 +13,7 @@ STACK = {
     "supabase": "Supabase", "vue": "Vue 3", "vite": "Vite", "react": "React",
     "python": "Python", "fastapi": "FastAPI", "nodejs": "Node.js",
     "sqlite": "SQLite", "javascript": "JavaScript", "tailwindcss": "Tailwind CSS",
+    "html": "HTML", "css": "CSS", "vercel": "Vercel",
 }
 NAMES = {
     "taste-matchup": "Runout",
