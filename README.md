@@ -15,6 +15,7 @@
 <!-- PROJECTS:START -->
 | Project | What it does | Stack | Status |
 | --- | --- | --- | --- |
+| **[Gather](https://ngs-cultureday.vercel.app)** |  | HTML | Live |
 | **[Cutline](http://cutline-bg.vercel.app/)** |  | JavaScript | Live |
 | **[Gpa Calculator](https://jj-gpa-calculator.vercel.app/)** |  | Vue | Live |
 | **[Amharic Charades](https://amharic-charades.vercel.app)** |  | JavaScript | Live |
