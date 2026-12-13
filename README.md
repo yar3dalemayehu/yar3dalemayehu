@@ -15,12 +15,12 @@
 <!-- PROJECTS:START -->
 | Project | What it does | Stack | Status |
 | --- | --- | --- | --- |
-| **[Gather](https://ngs-cultureday.vercel.app)** |  | HTML | Live |
-| **[Cutline](http://cutline-bg.vercel.app/)** |  | JavaScript | Live |
-| **[Gpa Calculator](https://jj-gpa-calculator.vercel.app/)** |  | Vue | Live |
-| **[Amharic Charades](https://amharic-charades.vercel.app)** |  | JavaScript | Live |
-| **[Taste Matchup](https://taste-matchup.vercel.app)** |  | TypeScript | Live |
-| **[Uat Simulator](https://free-aau-uat-simulator.vercel.app)** |  | JavaScript | Live |
+| **[Gather](https://ngs-cultureday.vercel.app)** | Event platform inspired by Luma. Create and edit events, sell multi-ticket registrations, manage guests, and check people in at the door. Runs entirely on free tiers. | JavaScript, Supabase, Vercel | Live |
+| **[Cutline](http://cutline-bg.vercel.app/)** | Image background remover with no size limits. It runs entirely on your device, so your photos never get uploaded anywhere. | JavaScript, Vercel | Live |
+| **[GPA Calculator](https://jj-gpa-calculator.vercel.app/)** | GPA calculator for students. | TypeScript, Vercel, Vite, Vue 3 | Live |
+| **[Amharic Charades](https://amharic-charades.vercel.app)** | Charades word generator powered by Amharic words, modeled on randomwordgenerator.com's charades page. | JavaScript, Vercel | Live |
+| **[Runout](https://taste-matchup.vercel.app)** | Matches people by music taste from their Spotify data. Score is 60% artist overlap (Jaccard) plus 40% genre similarity (cosine) | Next-Auth, Next.js, Supabase, TypeScript, Vercel | Live |
+| **[UAT Simulator](https://free-aau-uat-simulator.vercel.app)** | Free timed mock of the Addis Ababa University admission test: Verbal (55 questions) and Quantitative (45), with flagging and a score report. | JavaScript, Vercel | Live |
 <!-- PROJECTS:END -->
 
 ## Toolbox
