@@ -1,51 +1,61 @@
 import os, re, sys, requests
 
 USER = "yar3dalemayehu"
-TAG = "portfolio"
 headers = {
     "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
     "Accept": "application/vnd.github+json",
 }
 
-# Repo name -> display name. Adjust to your real repo names;
-# anything missing falls back to a prettified repo name.
-NAMES = {
-    "taste-matchup": "Runout",
-    "free-aau-uat-simulator": "AAU UAT Simulator",
-    "jj-gpa-calculator": "GPA Calculator",
-    "amharic-charades": "Amharic Charades",
-    "cutline-bg": "Cutline",
-}
-
-# Repo topic -> pretty stack label
+# Optional: topic -> pretty label. Unknown topics are title-cased,
+# so you never have to touch this for a new project to appear.
 STACK = {
     "nextjs": "Next.js", "typescript": "TypeScript", "nextauth": "NextAuth",
     "supabase": "Supabase", "vue": "Vue 3", "vite": "Vite", "react": "React",
     "python": "Python", "fastapi": "FastAPI", "nodejs": "Node.js",
-    "sqlite": "SQLite", "javascript": "JavaScript",
+    "sqlite": "SQLite", "javascript": "JavaScript", "tailwindcss": "Tailwind CSS",
 }
 
-repos = requests.get(
+# Topics that are labels for this script, not part of the stack
+RESERVED = {"portfolio", "hide"}
+SKIP_NAMES = {USER, f"{USER}.github.io"}
+
+resp = requests.get(
     f"https://api.github.com/users/{USER}/repos?per_page=100&sort=created",
     headers=headers, timeout=30,
-).json()
+)
+resp.raise_for_status()
+repos = resp.json()
 
-featured = [r for r in repos if TAG in r.get("topics", []) and not r["fork"]]
+def wanted(r):
+    topics = r.get("topics", [])
+    return (
+        not r["fork"]
+        and not r["archived"]
+        and r["name"] not in SKIP_NAMES
+        and "hide" not in topics
+        and (r["homepage"] or "portfolio" in topics)
+    )
+
+featured = [r for r in repos if wanted(r)]
 if not featured:
-    print("No repos tagged with 'portfolio'; leaving README untouched.")
+    print("No matching repos; leaving README untouched.")
     sys.exit(0)
 
 def esc(s):
     return (s or "").replace("|", "\\|").replace("\n", " ")
 
+def pretty(name):
+    return name.replace("-", " ").replace("_", " ").title()
+
 rows = ["| Project | What it does | Stack | Status |", "| --- | --- | --- | --- |"]
 for r in featured:
-    name = NAMES.get(r["name"], r["name"].replace("-", " ").title())
     link = r["homepage"] or r["html_url"]
-    topics = [t for t in r["topics"] if t != TAG]
-    stack = ", ".join(STACK.get(t, t.title()) for t in topics) or "Web app"
+    topics = [t for t in r.get("topics", []) if t not in RESERVED]
+    stack = ", ".join(STACK.get(t, t.title()) for t in topics) or r["language"] or "Web app"
     status = "Live" if r["homepage"] else "In progress"
-    rows.append(f"| **[{name}]({link})** | {esc(r['description'])} | {stack} | {status} |")
+    rows.append(
+        f"| **[{pretty(r['name'])}]({link})** | {esc(r['description'])} | {stack} | {status} |"
+    )
 
 block = "<!-- PROJECTS:START -->\n" + "\n".join(rows) + "\n<!-- PROJECTS:END -->"
 text = open("README.md", encoding="utf-8").read()
